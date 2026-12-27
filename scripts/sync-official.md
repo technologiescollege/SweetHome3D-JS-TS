@@ -38,7 +38,7 @@ Fichiers issus de l’officiel (vues, 3D, loaders, toolkit, catalogues UI, etc.)
 
 1. Est-ce que ça existe dans SweetHome3DJS-source ? → **oui** : patch minimal, rester JS.
 2. Est-ce une feature fork ? → **nouveau module** `Local*` / `scratchomised/*`, pas d’édition massive du fichier amont.
-3. Après port SF : `npm run diff-official`, puis `npm run check` / smoke `.sh3x`.
+3. Après port SF : `npm run diff:official-sweethome3d`, puis `npm run check:lint-imports-smoke` / smoke `.sh3x`.
 
 ### Inventaire des écarts volontaires (à rejouer après un port)
 
@@ -86,10 +86,10 @@ Avec le script (téléchargement SourceForge + rapport) :
 
 ```bash
 # Comparer deux versions officielles et mapper vers src/
-npm run diff-official -- --download 7.5.2 --download 7.6.0
+npm run diff:official-sweethome3d -- --download 7.5.2 --download 7.6.0
 
 # Ou seulement cartographier une version vs src/
-npm run diff-official -- --download 7.5.2
+npm run diff:official-sweethome3d -- --download 7.5.2
 ```
 
 Les ZIP sont extraits sous `.official-cache/` (ignoré par git).  
@@ -100,7 +100,7 @@ Rapport généré : `scripts/diff-official-report.md`.
 ```bash
 svn checkout https://svn.code.sf.net/p/sweethome3d/code/tags/V_7_5_2/SweetHome3DJS .official/7.5.2
 # puis
-npm run diff-official -- --from .official/7.5.2 --to .official/7.x.y
+npm run diff:official-sweethome3d -- --from .official/7.5.2 --to .official/7.x.y
 ```
 
 ### 2. Lire le rapport
@@ -154,10 +154,10 @@ Tests manuels :
 | `lib/generated/*.js` (JSweet) | souvent fusionné / adapté dans `src/` |
 | Backend PHP/JSP | Open/Save navigateur + IndexedDB |
 
-## Script `diff-official`
+## Script `diff:official-sweethome3d`
 
 ```bash
-npm run diff-official -- --help
+npm run diff:official-sweethome3d -- --help
 ```
 
 Options principales :

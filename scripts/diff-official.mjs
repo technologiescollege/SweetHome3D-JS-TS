@@ -38,9 +38,9 @@ function parseArgs(argv) {
 
 function usage() {
   console.log(`Usage:
-  npm run diff-official -- --from <dir-officiel-A> --to <dir-officiel-B>
-  npm run diff-official -- --to <dir-officiel>
-  npm run diff-official -- --download 7.5.2 [--download 7.x.y]
+  npm run diff:official-sweethome3d -- --from <dir-officiel-A> --to <dir-officiel-B>
+  npm run diff:official-sweethome3d -- --to <dir-officiel>
+  npm run diff:official-sweethome3d -- --download 7.5.2 [--download 7.x.y]
 
 Options:
   --from DIR       Ancienne version officielle (extraite)

@@ -78,9 +78,29 @@ Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/).
 ### Checks & build
 
 ```bash
-npm run check    # audit-imports + smoke-open-sh3x
+npm run check:lint-imports-smoke    # lint + audit:missing-imports + smoke:open-sh3x
 npm run build
 ```
+
+### Scripts npm
+
+| Commande | Description |
+|----------|-------------|
+| `npm run dev` | Serveur Vite (démarre aussi le pont Scratchomised) |
+| `npm run build` | Build de production ; `prebuild` lance l’audit d’imports et le smoke `.sh3x` |
+| `npm run preview` | Sert le build de production |
+| `npm run lint` | ESLint |
+| `npm run lint:interactive` | ESLint interactif |
+| `npm run typecheck` | Vérifie TypeScript sans émettre de fichiers |
+| `npm run audit:missing-imports` | Cherche les imports ESM manquants |
+| `npm run smoke:open-sh3x` | Smoke d’ouverture `.sh3x` |
+| `npm run check:lint-imports-smoke` | Enchaîne lint, audit d’imports et smoke |
+| `npm run import:furniture-catalog` | Importe une bibliothèque `.sh3f` |
+| `npm run import:official-furniture` | Importe les bibliothèques officielles |
+| `npm run diff:official-sweethome3d` | Compare avec une version officielle SweetHome3DJS |
+| `npm run start:scratchomised-bridge` | Relais WebSocket Scratchomised autonome |
+| `npm run prebuild` | Audit d’imports + smoke `.sh3x` ; lancé automatiquement avant `build` |
+| `npm run postinstall` | Corrige le parseur XML après `npm install` |
 
 ### Import furniture libraries (`.sh3f` / OBJ+MTL)
 
@@ -98,7 +118,7 @@ Libraries are stored in IndexedDB and reloaded automatically.
 **CLI** (writes into `public/` for a permanent project catalog):
 
 ```bash
-npm run import-sh3f -- "<url-or-path>" --name MyCatalog --register
+npm run import:furniture-catalog -- "<url-or-path>" --name MyCatalog --register
 ```
 
 Details: [scripts/import-sh3f.md](scripts/import-sh3f.md).
@@ -123,14 +143,14 @@ api.on("furniture", (ev) => { /* sync Blockly menus */ });
 
 Parent page (`electroBlockly`) can also use postMessage (`eb-sh3d-list-furniture`, `eb-sh3d-set-property`, …) — the full protocol is documented at the top of `src/scratchomised/eblockly-bridge.js`. The Blockly blocks themselves live in electroBlockly (`src/plugins/sweethome3d/`).
 
-Standalone bridge: `npm run scratchomised`. Not available on static hosting alone (Node relay required).
+Standalone bridge: `npm run start:scratchomised-bridge`. Not available on static hosting alone (Node relay required).
 
 ### Updating from official SweetHome3DJS
 
 There is no automatic sync with SourceForge. Use:
 
 ```bash
-npm run diff-official -- --download 7.5.2 --download 7.6.0
+npm run diff:official-sweethome3d -- --download 7.5.2 --download 7.6.0
 ```
 
 Procedure (French): [scripts/sync-official.md](scripts/sync-official.md).
@@ -140,7 +160,7 @@ Procedure (French): [scripts/sync-official.md](scripts/sync-official.md).
 ```
 SweetHome3DJS/
 ├── public/lib/             # Catalogs, furniture, locales
-├── scripts/                # import-sh3f, diff-official, audit, smoke, SAX patch
+├── scripts/                # import:furniture-catalog, diff:official-sweethome3d, audit, smoke, SAX patch
 ├── src/                    # Application (Vite ESM)
 ├── index.html
 ├── package.json

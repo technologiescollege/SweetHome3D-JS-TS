@@ -13,6 +13,21 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### npm scripts — 27 December 2026
+
+| Old name | Current name |
+|----------|--------------|
+| `eslint` | `lint:interactive` |
+| `import-sh3f` | `import:furniture-catalog` |
+| `import-official-furniture` | `import:official-furniture` |
+| `diff-official` | `diff:official-sweethome3d` |
+| `audit-imports` | `audit:missing-imports` |
+| `smoke` | `smoke:open-sh3x` |
+| `scratchomised` | `start:scratchomised-bridge` |
+| `check` | `check:lint-imports-smoke` |
+
+`prebuild` and `postinstall` keep their npm lifecycle names.
+
 Après la **1.1.0**, le fil conducteur est : pouvoir **ouvrir la maison dans electroBlockly** sans perdre le confort du fork autonome. Mis à jour en **novembre 2026**.
 
 ### Added
@@ -89,4 +104,4 @@ Après la **1.1.0**, le fil conducteur est : pouvoir **ouvrir la maison dans ele
 
 ### Notes
 
-- Scratchomised WebSocket relay needs Node (`npm run dev` or `npm run scratchomised`); not available on static GitHub Pages alone.
+- Scratchomised WebSocket relay needs Node (`npm run dev` or `npm run start:scratchomised-bridge`); not available on static GitHub Pages alone.

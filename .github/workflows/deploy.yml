@@ -34,7 +34,7 @@ jobs:
         run: npm ci
 
       - name: Check (audit imports + smoke)
-        run: npm run check
+        run: npm run check:lint-imports-smoke
 
       - name: Build
         run: npm run build

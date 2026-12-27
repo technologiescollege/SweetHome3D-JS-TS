@@ -6,10 +6,10 @@
  * Documentation : scripts/import-sh3f.md
  *
  * Usage:
- *   npm run import-sh3f -- <url-ou-chemin> [--name mon-catalogue] [--register]
+ *   npm run import:furniture-catalog -- <url-ou-chemin> [--name mon-catalogue] [--register]
  *
  * Exemple:
- *   npm run import-sh3f -- https://exemple.com/Contributions.sh3f --name Contributions --register
+ *   npm run import:furniture-catalog -- https://exemple.com/Contributions.sh3f --name Contributions --register
  */
 import { createWriteStream } from "node:fs";
 import {

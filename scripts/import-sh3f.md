@@ -1,7 +1,7 @@
 # Import de bibliothèques `.sh3f`
 
 Script Node : `scripts/import-sh3f.mjs`  
-Commande npm : `npm run import-sh3f`
+Commande npm : `npm run import:furniture-catalog`
 
 Importe une bibliothèque de meubles Sweet Home 3D (fichier `.sh3f`) depuis une **URL** ou un **chemin local**, puis la rend utilisable par l’appli web Vite.
 
@@ -13,7 +13,7 @@ Importe une bibliothèque de meubles Sweet Home 3D (fichier `.sh3f`) depuis une 
 ## Usage
 
 ```bash
-npm run import-sh3f -- <url-ou-chemin> [--name slug] [--register]
+npm run import:furniture-catalog -- <url-ou-chemin> [--name slug] [--register]
 ```
 
 | Argument / option | Description |
@@ -28,13 +28,13 @@ npm run import-sh3f -- <url-ou-chemin> [--name slug] [--register]
 Bibliothèque officielle « Trees » (ZIP SourceForge contenant `Trees.sh3f`) :
 
 ```bash
-npm run import-sh3f -- "https://downloads.sourceforge.net/project/sweethome3d/SweetHome3D-models/3DModels-1.9.3/3DModels-Trees-1.9.3.zip" --name Trees --register
+npm run import:furniture-catalog -- "https://downloads.sourceforge.net/project/sweethome3d/SweetHome3D-models/3DModels-1.9.3/3DModels-Trees-1.9.3.zip" --name Trees --register
 ```
 
 Fichier local déjà extrait :
 
 ```bash
-npm run import-sh3f -- ./Telechargements/Contributions.sh3f --name Contributions --register
+npm run import:furniture-catalog -- ./Telechargements/Contributions.sh3f --name Contributions --register
 ```
 
 Sans `--register`, le script affiche le fragment à coller dans `src/main.ts`.
@@ -67,7 +67,7 @@ L’appli charge alors l’entrée ZIP via le protocole `jar:…!/…` déjà g�
 Pour embarquer **toutes** les bibliothèques SweetHome3D-models 1.9.3 dans `public/` + `furnitureCatalogURLs` :
 
 ```bash
-npm run import-official-furniture
+npm run import:official-furniture
 ```
 
 Option `--force` pour retélécharger même si le `.sh3f` est déjà présent.

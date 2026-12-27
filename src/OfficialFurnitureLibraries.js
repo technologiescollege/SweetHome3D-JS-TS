@@ -77,7 +77,7 @@ export function furnitureLibraryFetchUrls(lib) {
   const id = encodeURIComponent(lib.id);
   const file = encodeURIComponent(lib.fileName);
   return [
-    /* Bundled via `npm run import-official-furniture` (static .sh3f). */
+    /* Bundled via `npm run import:official-furniture` (static .sh3f). */
     `./lib/furniture/${id}.sh3f`,
     `/lib/furniture/${id}.sh3f`,
     /* electroBlockly / webpack-dev-server proxy (avoids SourceForge CORS). */
@@ -149,7 +149,7 @@ async function downloadFurnitureLibraryZip(lib) {
  */
 export async function ensureOneOfficialFurnitureLibrary(lib) {
   const slug = slugifyLibraryName(lib.fileName.replace(/\.zip$/i, ".sh3f"));
-  /* Already in furnitureCatalogURLs after import-official-furniture — no IDB copy. */
+  /* Already in furnitureCatalogURLs after import:official-furniture — no IDB copy. */
   if (await isBundledFurnitureLibrary(lib)) {
     return { slug, status: "skipped" };
   }

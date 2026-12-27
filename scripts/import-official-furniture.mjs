@@ -3,7 +3,7 @@
  * Importe toutes les bibliothèques de meubles officielles Sweet Home 3D
  * (SweetHome3D-models 1.9.3) dans public/ et les enregistre dans main.ts.
  *
- * Usage: npm run import-official-furniture
+ * Usage: npm run import:official-furniture
  */
 import { spawn } from "node:child_process";
 import { access, constants as fsConstants } from "node:fs/promises";
