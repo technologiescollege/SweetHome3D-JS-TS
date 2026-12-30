@@ -1,8 +1,8 @@
 # Change Log
 
-## SweetHome3DJS
+## SweetHome3D-JS-TS
 
-[GitHub](https://github.com/technologiescollege/SweetHome3DJS) · [Live demo (GitHub Pages)](https://technologiescollege.github.io/SweetHome3DJS/)
+[GitHub](https://github.com/technologiescollege/SweetHome3D-JS-TS) · [Live demo (GitHub Pages)](https://technologiescollege.github.io/SweetHome3D-JS-TS/)
 
 All notable changes to this project will be documented in this file.
 
@@ -11,7 +11,11 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-## [Unreleased]
+## [2.0.0] — 2026-12-27
+
+### Documentation — 27 December 2026
+
+Markdown docs (`README.md`, `CHANGELOG.md`, import/sync notes, Scratchomised README) are published on the [GitHub wiki](https://github.com/technologiescollege/SweetHome3D-JS-TS/wiki).
 
 ### npm scripts — 27 December 2026
 
@@ -28,7 +32,7 @@ All notable changes to this project will be documented in this file.
 
 `prebuild` and `postinstall` keep their npm lifecycle names.
 
-Après la **1.1.0**, le fil conducteur est : pouvoir **ouvrir la maison dans electroBlockly** sans perdre le confort du fork autonome. Mis à jour en **novembre 2026**.
+Après la **1.1.0**, le fil conducteur est : pouvoir **ouvrir la maison dans electroBlockly** sans perdre le confort du fork autonome. La **2.0.0** ajoute les générateurs (toit, escalier, terrain), la photo réaliste et le pont electroBlockly.
 
 ### Added
 

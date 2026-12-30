@@ -62,6 +62,32 @@ import { installThemeChangeListener } from './ThemeManager';
 import { PlanRulers } from './PlanRulers';
 
 /**
+ * Converts a wheel event to CSS-pixel deltas.
+ * @param {WheelEvent} ev
+ * @param {number} pageSize fallback page size in pixels
+ * @returns {{ x: number, y: number }}
+ */
+function wheelDeltaPixels(ev, pageSize) {
+  let x = 0;
+  let y = 0;
+  if (ev.deltaY !== undefined) {
+    x = ev.deltaX || 0;
+    y = ev.deltaY || 0;
+  } else {
+    y = -ev.wheelDelta;
+  }
+  const mode = ev.deltaMode || 0;
+  if (mode === 1) {
+    x *= 16;
+    y *= 16;
+  } else if (mode === 2) {
+    x *= pageSize;
+    y *= pageSize;
+  }
+  return { x, y };
+}
+
+/**
  * Creates a new plan that displays <code>home</code>.
  * @param {string} containerOrCanvasId the ID of a HTML DIV or CANVAS
  * @param {Home} home the home to display
@@ -113,11 +139,7 @@ export class PlanComponent {
       this.scrollPane.setAttribute("id", containerOrCanvasId + ".scrollPane");
       this.scrollPane.style.width = "100%"; // computedStyle.width;
       this.scrollPane.style.height = "100%"; // computedStyle.height;
-      if (this.container.style.overflow) {
-        this.scrollPane.style.overflow = this.container.style.overflow;
-      } else {
-        this.scrollPane.style.overflow = "scroll";
-      }
+      this.scrollPane.style.overflow = "scroll";
       this.view = document.createElement("div");
       this.view.setAttribute("id", containerOrCanvasId + ".view");
       this.container.appendChild(this.scrollPane);
@@ -934,9 +956,10 @@ export class PlanComponent {
           || this.canvas.height !== this.scrollPane.clientHeight * this.resolutionScale) {
           this.canvas.width = this.scrollPane.clientWidth * this.resolutionScale;
           this.canvas.height = this.scrollPane.clientHeight * this.resolutionScale;
-          this.canvas.style.width = this.scrollPane.clientWidth + "px";
-          this.canvas.style.height = this.scrollPane.clientHeight + "px";
         }
+        // Keep the canvas inside the client box so classic scrollbars stay uncovered.
+        this.canvas.style.width = this.scrollPane.clientWidth + "px";
+        this.canvas.style.height = this.scrollPane.clientHeight + "px";
 
         let planBoundsNewMinX = this.getPlanBounds().getMinX();
         let planBoundsNewMinY = this.getPlanBounds().getMinY();
@@ -1440,9 +1463,13 @@ export class PlanComponent {
           }
         }
         if (type == "mouseWheelMoved") {
-          ev.wheelRotation = (ev.deltaY !== undefined
-            ? ev.deltaX + ev.deltaY
-            : -ev.wheelDelta) / 4;
+          const pageSize = plan.canvas ? plan.canvas.clientHeight || 400 : 400;
+          const delta = wheelDeltaPixels(ev, pageSize);
+          // WheelEvent.wheelDeltaX/Y are read-only legacy getters in browsers.
+          ev.planWheelDeltaX = delta.x;
+          ev.planWheelDeltaY = delta.y;
+          // Pan still uses a modest pixel step; zoom reads the raw pixel deltas.
+          ev.wheelRotation = (delta.x + delta.y) / 4;
         }
 
         return updated;
@@ -1468,9 +1495,12 @@ export class PlanComponent {
           let x = plan.convertXPixelToModel(ev.canvasX);
           let y = plan.convertYPixelToModel(ev.canvasY);
           let oldScale = plan.getScale();
-          controller.zoom(ev.wheelRotation < 0
-            ? Math.pow(1.05, -ev.wheelRotation)
-            : Math.pow(0.95, ev.wheelRotation));
+          const axis = Math.abs(ev.planWheelDeltaY) >= Math.abs(ev.planWheelDeltaX)
+            ? ev.planWheelDeltaY
+            : ev.planWheelDeltaX;
+          // One mouse notch is about 100 px; 10 % per notch keeps the plan readable.
+          const clamped = Math.max(-240, Math.min(240, axis));
+          controller.zoom(Math.pow(1.1, -clamped / 100));
           if (plan.isScrolled()
             && plan.getScale() !== oldScale) {
             // If scale changed, update viewport position to keep the same coordinates under mouse cursor

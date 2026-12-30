@@ -1,13 +1,13 @@
 {
-  "name": "sweethome3djs-ts",
+  "name": "sweethome3d-js-ts",
   "private": true,
   "version": "2.0.0",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/technologiescollege/SweetHome3DJS.git"
+    "url": "https://github.com/technologiescollege/SweetHome3D-JS-TS.git"
   },
-  "homepage": "https://technologiescollege.github.io/SweetHome3DJS/",
+  "homepage": "https://technologiescollege.github.io/SweetHome3D-JS-TS/",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },

@@ -1,7 +1,7 @@
 /*
  * PhotoPanel.js
  *
- * Copyright 2026 ASTUCE (Sébastien Canet) / SweetHome3DJS
+ * Copyright 2026 ASTUCE (Sébastien Canet) / SweetHome3D-JS-TS
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 

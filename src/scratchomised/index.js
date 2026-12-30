@@ -1,5 +1,5 @@
 /*
- * Scratchomised integration for SweetHome3DJS
+ * Scratchomised integration for SweetHome3D-JS-TS
  * ===========================================
  *
  * Architecture (browser cannot listen on a TCP port):

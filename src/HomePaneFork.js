@@ -21,7 +21,7 @@ import { restoreMissingGeneratedTerrains } from "./terrain/TerrainAdd.js";
 import { watchHomeForRecovery } from "./RecoverySave.js";
 import { OFFICIAL_FURNITURE_LIBRARIES, OFFICIAL_MODELS_VERSION } from "./OfficialFurnitureLibraries.js";
 
-const ABOUT_FORK_URL = "https://github.com/technologiescollege/SweetHome3DJS";
+const ABOUT_FORK_URL = "https://github.com/technologiescollege/SweetHome3D-JS-TS";
 const ABOUT_UPSTREAM_FORK_URL = "https://github.com/luxvitae-eco/SweetHome3DJS";
 const ABOUT_PLUGINS_URL = "https://www.sweethome3d.com/plugins/";
 const ABOUT_ROOF_PLUGIN_URL = "https://www.sweethome3d.com/support/forum/viewtopic.php?t=11330";

@@ -130,7 +130,7 @@ export async function addGeneratedTerrainToHome(homePane, opts) {
     null,
     0,
     null,
-    "SweetHome3DJS",
+    "SweetHome3D-JS-TS",
     0,
     0,
     1,

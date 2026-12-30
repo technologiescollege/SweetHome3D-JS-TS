@@ -3,7 +3,7 @@ import eslint from 'vite-plugin-eslint';
 import { scratchomisedBridgePlugin } from './vite-plugin-scratchomised.ts';
 
 export default defineConfig(({ mode }: { mode: string }) => ({
-  base: mode === 'production' ? '/SweetHome3DJS/' : '/',
+  base: mode === 'production' ? '/SweetHome3D-JS-TS/' : '/',
   plugins: [
     // Ne pas faire échouer / noyer le serveur de dev sous les warnings ESLint du legacy JS
     eslint({
@@ -11,7 +11,7 @@ export default defineConfig(({ mode }: { mode: string }) => ({
       failOnError: false,
       failOnWarning: false,
     }),
-    // Bridge WebSocket Scratch ↔ SweetHome3DJS (port 55125)
+    // Bridge WebSocket Scratch ↔ SweetHome3D-JS-TS (port 55125)
     scratchomisedBridgePlugin(),
   ],
   define: {},

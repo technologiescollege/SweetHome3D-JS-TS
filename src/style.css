@@ -815,11 +815,44 @@ html[data-theme="light"] #level-selector {
     border: 1px solid var(--sh3d-input-border);
 }
 
+.plan-zoom-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    height: 22px;
+    color: var(--sh3d-text, #212529);
+    font: 12px/1 system-ui, sans-serif;
+}
+
+.plan-zoom-control label {
+    white-space: nowrap;
+}
+
+.plan-zoom-control input[type="range"] {
+    width: 7.5rem;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--sh3d-accent, #0b5ed7);
+}
+
+.plan-zoom-control input[type="range"]:focus-visible {
+    outline: 2px solid var(--sh3d-accent, #0b5ed7);
+    outline-offset: 2px;
+}
+
+.plan-zoom-control output {
+    min-width: 3.2rem;
+    font-variant-numeric: tabular-nums;
+}
+
 #home-pane-toolbar #level-selector {
     position: sticky;
     right: 4px;
     z-index: 2;
-    margin-left: auto;
+    margin-left: 0;
     margin-right: 6px;
     height: 22px;
     max-width: 10rem;
@@ -827,6 +860,51 @@ html[data-theme="light"] #level-selector {
     align-self: center;
     background-color: var(--sh3d-input-bg, #fff);
     color: var(--sh3d-text, #212529);
+}
+
+/*
+ * Plan pane scrollbars stay classic and wide enough to grab after a deep zoom.
+ * scrollbar-color is not Baseline 2024; keep webkit fallbacks behind @supports.
+ */
+#home-plan\.scrollPane {
+    --scrollbar-thumb: var(--sh3d-scrollbar-thumb);
+    --scrollbar-track: var(--sh3d-scrollbar);
+    overflow: scroll;
+    scrollbar-gutter: stable;
+    scrollbar-width: auto;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-contrast: more) {
+    #home-plan\.scrollPane {
+        --scrollbar-thumb: #000000;
+        --scrollbar-track: #ffffff;
+    }
+}
+
+@supports not (scrollbar-color: auto) {
+    #home-plan\.scrollPane {
+        scrollbar-width: auto;
+    }
+
+    #home-plan\.scrollPane::-webkit-scrollbar {
+        display: block !important;
+        width: 16px !important;
+        height: 16px !important;
+        background: var(--scrollbar-track) !important;
+    }
+
+    #home-plan\.scrollPane::-webkit-scrollbar-thumb {
+        display: block !important;
+        background: var(--scrollbar-thumb) !important;
+        border-radius: 4px;
+    }
+
+    #home-plan\.scrollPane::-webkit-scrollbar-track,
+    #home-plan\.scrollPane::-webkit-scrollbar-corner {
+        display: block !important;
+        background: var(--scrollbar-track) !important;
+    }
 }
 
 html[data-theme="light"] .popup-menu {
@@ -1052,6 +1130,7 @@ html:not([data-sh3d-touch="1"]) #application-menu-toolbar {
 html:not([data-sh3d-touch="1"]) #home-pane-toolbar {
     display: flex !important;
     flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
     align-items: center !important;
     top: 0 !important;
     left: 0 !important;

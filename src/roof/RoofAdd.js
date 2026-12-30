@@ -156,7 +156,7 @@ export async function addGeneratedRoofToHome(homePane, opts) {
     null,
     0,
     null,
-    opts.author || "SweetHome3DJS",
+    opts.author || "SweetHome3D-JS-TS",
     0,
     0,
     1,

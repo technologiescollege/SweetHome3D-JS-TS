@@ -1,9 +1,9 @@
 /**
- * Scratchomised WebSocket bridge for SweetHome3DJS.
+ * Scratchomised WebSocket bridge for SweetHome3D-JS-TS.
  *
  * The browser cannot open a listening socket, so Scratch talks to this Node
  * process (port 55125 by default, subprotocol "scratchomised") while the
- * SweetHome3DJS page connects as a host (subprotocol "scratchomised-host").
+ * SweetHome3D-JS-TS page connects as a host (subprotocol "scratchomised-host").
  * Messages are relayed both ways.
  *
  * Compatible with https://github.com/LyceeLivet/Scratchomised (MIT).

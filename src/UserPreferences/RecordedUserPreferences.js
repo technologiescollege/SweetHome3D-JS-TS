@@ -453,7 +453,7 @@ export class RecordedUserPreferences extends UserPreferences {
       .then((stats) => {
         if (stats.loaded > 0) {
           console.info(
-            `[SweetHome3DJS] ${stats.loaded} bibliothèque(s) locale(s), ${stats.pieces} meuble(s)`
+            `[SweetHome3D-JS-TS] ${stats.loaded} bibliothèque(s) locale(s), ${stats.pieces} meuble(s)`
           );
         }
       })

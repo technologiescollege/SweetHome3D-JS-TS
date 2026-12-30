@@ -31387,7 +31387,7 @@ export class HomeController implements Controller {
      */
     public zoomOut() {
         const planController: PlanController = this.getPlanController();
-        const newScale: number = planController.getScale() / 1.5;
+        const newScale: number = planController.getScale() / 1.12;
         planController.setScale(newScale);
         planController.getView().makeSelectionVisible();
     }
@@ -31397,7 +31397,7 @@ export class HomeController implements Controller {
      */
     public zoomIn() {
         const planController: PlanController = this.getPlanController();
-        const newScale: number = planController.getScale() * 1.5;
+        const newScale: number = planController.getScale() * 1.12;
         planController.setScale(newScale);
         planController.getView().makeSelectionVisible();
     }
@@ -55204,10 +55204,23 @@ export class PlanController extends FurnitureController implements Controller {
     computeRoomPointsAt(x: number, y: number): number[][] | null {
         {
             let array = this.getRoomPathsFromWalls();
+            // The walls outline also contains interior points; keep the smallest matching room.
+            let bestIndex: number = -1;
+            let bestArea: number = Number.POSITIVE_INFINITY;
+            for (let index = 0; index < array.length; index++) {
+                const candidate: java.awt.geom.GeneralPath = array[index];
+                if (candidate.contains(x, y)) {
+                    const candidateArea: number = this.getRoomPathArea(candidate);
+                    if (candidateArea < bestArea) {
+                        bestArea = candidateArea;
+                        bestIndex = index;
+                    }
+                }
+            }
             for (let index = 0; index < array.length; index++) {
                 let roomPath = array[index];
                 {
-                    if (roomPath.contains(x, y)) {
+                    if (index === bestIndex) {
                         {
                             let array1 = this.getVisibleDoorsAndWindowsAtGround(this.__com_eteks_sweethome3d_viewcontroller_PlanController_home.getFurniture());
                             for (let index1 = 0; index1 < array1.length; index1++) {
@@ -58040,6 +58053,55 @@ export class PlanController extends FurnitureController implements Controller {
     }
 
     /**
+     * Returns the absolute area of a closed room path.
+     * @param {java.awt.geom.GeneralPath} path
+     * @return {number}
+     * @private
+     */
+    getRoomPathArea(path: java.awt.geom.GeneralPath): number {
+        const points: number[][] = this.getPathPoints(path, false);
+        let twiceArea: number = 0;
+        for (let index = 0; index < points.length; index++) {
+            const next: number[] = points[(index + 1) % points.length];
+            twiceArea += points[index][0] * next[1] - next[0] * points[index][1];
+        }
+        return Math.abs(twiceArea) / 2;
+    }
+
+    /**
+     * Joins wall ends that stop just short of another wall, so a nearly closed room is detected as closed.
+     * @param {java.awt.geom.Area} wallsArea cloned walls area to extend
+     * @private
+     */
+    closeNearlyJoinedWalls(wallsArea: java.awt.geom.Area) {
+        const selectedLevel: Level | null = this.__com_eteks_sweethome3d_viewcontroller_PlanController_home.getSelectedLevel();
+        const walls: Array<Wall> = this.__com_eteks_sweethome3d_viewcontroller_PlanController_home.getWalls();
+        for (let wallIndex = 0; wallIndex < walls.length; wallIndex++) {
+            const wall: Wall = walls[wallIndex];
+            if (!wall.isAtLevel(selectedLevel)) {
+                continue;
+            }
+            const tolerance: number = Math.max(2.5, wall.getThickness() / 2);
+            const ends: number[][] = [[wall.getXStart(), wall.getYStart()], [wall.getXEnd(), wall.getYEnd()]];
+            for (let endIndex = 0; endIndex < ends.length; endIndex++) {
+                const end: number[] = ends[endIndex];
+                for (let otherIndex = 0; otherIndex < walls.length; otherIndex++) {
+                    const other: Wall = walls[otherIndex];
+                    if (other === wall || !other.isAtLevel(selectedLevel)) {
+                        continue;
+                    }
+                    if (other.containsPoint(end[0], end[1], 0) || !other.containsPoint(end[0], end[1], tolerance)) {
+                        continue;
+                    }
+                    const radius: number = tolerance + 0.5;
+                    wallsArea.add(new java.awt.geom.Area(new java.awt.geom.Ellipse2D.Float(end[0] - radius, end[1] - radius, radius * 2, radius * 2)));
+                    break;
+                }
+            }
+        }
+    }
+
+    /**
      * Returns the list of closed paths that may define rooms from
      * the current set of home walls.
      * @return {java.awt.geom.GeneralPath[]}
@@ -58047,7 +58109,8 @@ export class PlanController extends FurnitureController implements Controller {
      */
     getRoomPathsFromWalls(): Array<java.awt.geom.GeneralPath> {
         if (this.roomPathsCache == null) {
-            const wallsArea: java.awt.geom.Area = this.getWallsArea(false);
+            const wallsArea: java.awt.geom.Area = new java.awt.geom.Area(this.getWallsArea(false));
+            this.closeNearlyJoinedWalls(wallsArea);
             const roomPaths: Array<java.awt.geom.GeneralPath> = this.getAreaPaths(wallsArea);
             const insideWallsArea: java.awt.geom.Area = new java.awt.geom.Area(wallsArea);
             for (let index = 0; index < roomPaths.length; index++) {
@@ -69205,6 +69268,11 @@ export namespace PlanController {
          */
         public pressMouse(x: number, y: number, clickCount: number, _shiftDown: boolean, _duplicationActivated: boolean) {
             if (clickCount === 2) {
+                // A tiny move between the two clicks starts a 2-point sketch; drop it and detect the room.
+                if (this.newRoom != null && this.newRoom.getPoints().length < 3) {
+                    this.__parent.__com_eteks_sweethome3d_viewcontroller_PlanController_home.deleteRoom(this.newRoom);
+                    this.newRoom = null;
+                }
                 if (this.newRoom == null) {
                     const roomPoints: number[][] = this.__parent.computeRoomPointsAt(x, y);
                     if (roomPoints != null) {

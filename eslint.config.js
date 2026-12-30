@@ -3,7 +3,7 @@ import globals from "globals";
 import { defineConfig } from "eslint/config";
 
 /**
- * Lint policy for this SweetHome3DJS fork:
+ * Lint policy for this SweetHome3D-JS-TS fork:
  * - Official / JSweet-era view JS keeps `var` and same-scope `let i` redeclares → do not fight with auto-fixes
  *   (upstream SourceForge ports stay easier).
  * - Keep useful signal: undefined names (missing imports/globals) and unused locals (with ignore patterns).

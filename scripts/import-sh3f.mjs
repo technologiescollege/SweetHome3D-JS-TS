@@ -262,7 +262,7 @@ async function downloadOrRead(source, destFile) {
 
   console.log(`Téléchargement: ${source}`);
   const res = await fetch(source, {
-    headers: { "User-Agent": "SweetHome3DJS-import-sh3f/1.0" },
+    headers: { "User-Agent": "SweetHome3D-JS-TS-import-sh3f/1.0" },
     redirect: "follow",
   });
   if (!res.ok) {

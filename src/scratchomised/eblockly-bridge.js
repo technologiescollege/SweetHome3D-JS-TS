@@ -1,5 +1,5 @@
 /*
- * electroBlockly ↔ SweetHome3DJS postMessage bridge (same-origin iframe).
+ * electroBlockly ↔ SweetHome3D-JS-TS postMessage bridge (same-origin iframe).
  *
  * Parent (electroBlockly) sends `{ source: "electroBlockly", type, ... }`:
  *   eb-sh3d-ensure                 handshake (no Scratch WebSocket needed)

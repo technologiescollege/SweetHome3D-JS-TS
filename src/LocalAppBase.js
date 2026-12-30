@@ -7,8 +7,8 @@
 
 /**
  * Returns the application base path ending with `/`
- * (e.g. `/`, `/SweetHome3DJS/`, or `/plugins/sweethome3djs/`).
- * Prefers the live page URL so a production build with Vite `base: '/SweetHome3DJS/'`
+ * (e.g. `/`, `/SweetHome3D-JS-TS/`, or `/plugins/sweethome3djs/`).
+ * Prefers the live page URL so a production build with Vite `base: '/SweetHome3D-JS-TS/'`
  * still resolves `lib/` correctly when hosted under electroBlockly.
  * @returns {string}
  */

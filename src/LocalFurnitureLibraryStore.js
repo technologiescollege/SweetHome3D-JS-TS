@@ -58,7 +58,7 @@ function openRaw(name, version, opts) {
       if (!allowBlockedWait) {
         fail(
           new Error(
-            "IndexedDB upgrade blocked — fermez les autres onglets SweetHome3DJS",
+            "IndexedDB upgrade blocked — fermez les autres onglets SweetHome3D-JS-TS",
           ),
         );
       }
@@ -83,7 +83,7 @@ function openRaw(name, version, opts) {
           }
           fail(
             new Error(
-              "IndexedDB open timed out (blocked) — fermez les autres onglets SweetHome3DJS",
+              "IndexedDB open timed out (blocked) — fermez les autres onglets SweetHome3D-JS-TS",
             ),
           );
         }

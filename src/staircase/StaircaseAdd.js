@@ -75,7 +75,7 @@ export async function addGeneratedStaircaseToHome(homePane, opts) {
     null,
     0,
     null,
-    "SweetHome3DJS",
+    "SweetHome3D-JS-TS",
     0,
     0,
     1,

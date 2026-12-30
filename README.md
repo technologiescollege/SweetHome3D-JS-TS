@@ -1,13 +1,13 @@
-# SweetHome3DJS
+# SweetHome3D-JS-TS
 
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
-[![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-blue)](https://technologiescollege.github.io/SweetHome3DJS/)
+[![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-blue)](https://technologiescollege.github.io/SweetHome3D-JS-TS/)
 
-![SweetHome3DJS Screenshot](sweethome3djs-screenshot.jpg)
+![SweetHome3D-JS-TS Screenshot](sweethome3djs-screenshot.jpg)
 
-[SweetHome3DJS][project-url] is a Vite / ESM / TypeScript fork of the Sweet Home 3D JS web editor (based on the [luxvitae-eco](https://github.com/luxvitae-eco/SweetHome3DJS) modernization of the official Space Mushrooms build).
+[SweetHome3D-JS-TS][project-url] is a Vite / ESM / TypeScript fork of the Sweet Home 3D JS web editor (based on the [luxvitae-eco](https://github.com/luxvitae-eco/SweetHome3DJS) modernization of the official Space Mushrooms build).
 
-**Try it online:** [https://technologiescollege.github.io/SweetHome3DJS/](https://technologiescollege.github.io/SweetHome3DJS/)
+**Try it online:** [https://technologiescollege.github.io/SweetHome3D-JS-TS/](https://technologiescollege.github.io/SweetHome3D-JS-TS/)
 
 ## About
 
@@ -42,7 +42,7 @@ La branche `main` n’est plus utilisée.
 
 ### Online (GitHub Pages)
 
-Open [https://technologiescollege.github.io/SweetHome3DJS/](https://technologiescollege.github.io/SweetHome3DJS/) in a modern browser (Chrome / Edge recommended for File System Access).
+Open [https://technologiescollege.github.io/SweetHome3D-JS-TS/](https://technologiescollege.github.io/SweetHome3D-JS-TS/) in a modern browser (Chrome / Edge recommended for File System Access).
 
 **Enable the site once** (repo admin):
 
@@ -62,8 +62,8 @@ Each push to **`dev`** runs [Deploy to GitHub Pages](.github/workflows/deploy.ym
 ### Install & run locally
 
 ```bash
-git clone https://github.com/technologiescollege/SweetHome3DJS.git
-cd SweetHome3DJS
+git clone https://github.com/technologiescollege/SweetHome3D-JS-TS.git
+cd SweetHome3D-JS-TS
 npm install
 npm run dev
 ```
@@ -158,7 +158,7 @@ Procedure (French): [scripts/sync-official.md](scripts/sync-official.md).
 ## Project structure
 
 ```
-SweetHome3DJS/
+SweetHome3D-JS-TS/
 ├── public/lib/             # Catalogs, furniture, locales
 ├── scripts/                # import:furniture-catalog, diff:official-sweethome3d, audit, smoke, SAX patch
 ├── src/                    # Application (Vite ESM)
@@ -183,4 +183,4 @@ GNU GPL v2 — see [LICENSE](LICENSE). Same terms as Sweet Home 3D.
 - Original Sweet Home 3D / SweetHome3DJS by Emmanuel Puybaret / Space Mushrooms
 - [luxvitae-eco](https://github.com/luxvitae-eco) TypeScript / Vite refactoring
 
-[project-url]: https://github.com/technologiescollege/SweetHome3DJS
+[project-url]: https://github.com/technologiescollege/SweetHome3D-JS-TS

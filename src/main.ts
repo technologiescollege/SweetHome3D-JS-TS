@@ -105,7 +105,7 @@ function runResourceCachePrune(options?: { maxEntries?: number; maxBytes?: numbe
     }).then((stats) => {
         if (stats.deleted > 0) {
             console.info(
-                `[SweetHome3DJS] Cache ressources IndexedDB : ${stats.deleted} entrée(s) purgée(s), ${stats.kept} conservée(s)`
+                `[SweetHome3D-JS-TS] Cache ressources IndexedDB : ${stats.deleted} entrée(s) purgée(s), ${stats.kept} conservée(s)`
             );
         }
         return stats;

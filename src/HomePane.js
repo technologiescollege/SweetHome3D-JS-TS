@@ -37,6 +37,7 @@ import { OperatingSystem } from './URLContent';
 import { ZIPTools } from './URLContent';
 import { TextureManager } from './TextureManager';
 import { ensureBaseLevel } from './roof/RoofAdd.js';
+import { installPlanZoomControl } from './PlanZoomControl.js';
 import {
   decorateAboutMessage,
   installHomePaneFork,
@@ -146,6 +147,7 @@ export class HomePane {
     if (this.levelSelector && levelToolBar) {
       levelToolBar.appendChild(this.levelSelector);
     }
+    installPlanZoomControl(levelToolBar, controller.getPlanController());
     ensureBaseLevel(home, preferences, true);
     let levelsChangeListener = () => {
       if (homePane.levelSelector) {
