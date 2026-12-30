@@ -809,7 +809,8 @@ html[data-theme="light"] #home-plan {
     color: #000000 !important;
 }
 
-html[data-theme="light"] #level-selector {
+html[data-theme="light"] #level-selector,
+html[data-theme="dark"] #level-selector {
     background-color: var(--sh3d-input-bg) !important;
     color: var(--sh3d-text) !important;
     border: 1px solid var(--sh3d-input-border);
@@ -849,17 +850,22 @@ html[data-theme="light"] #level-selector {
 }
 
 #home-pane-toolbar #level-selector {
-    position: sticky;
-    right: 4px;
-    z-index: 2;
+    position: static;
+    inset: auto;
+    z-index: auto;
     margin-left: 0;
     margin-right: 6px;
-    height: 22px;
-    max-width: 10rem;
+    box-sizing: border-box;
+    height: 24px;
+    min-width: 9rem;
+    max-width: 14rem;
+    padding: 0 1.4rem 0 0.4rem;
     flex-shrink: 0;
     align-self: center;
+    font: 13px/22px system-ui, sans-serif;
     background-color: var(--sh3d-input-bg, #fff);
     color: var(--sh3d-text, #212529);
+    color-scheme: inherit;
 }
 
 /*

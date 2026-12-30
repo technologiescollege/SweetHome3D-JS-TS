@@ -11963,6 +11963,10 @@ export class ObserverCameraController implements Controller {
         this.setFieldOfView(observerCamera.getFieldOfView());
         const homeEnvironment: HomeEnvironment = this.home.getEnvironment();
         this.setElevationAdjusted(homeEnvironment.isObserverCameraElevationAdjusted());
+        // A floor-level camera is shown as the standing eye height so confirming the dialog does not keep the 10 cm minimum.
+        if (this.isElevationAdjusted() && this.getElevation() <= 10) {
+            this.setElevation(170);
+        }
     }
 
     /**
@@ -13317,6 +13321,7 @@ export class HomeController3D implements Controller {
                 this.observerCameraState = new HomeController3D.ObserverCameraState(this);
                 this.setCameraState(home.getCamera() === home.getTopCamera() ? this.topCameraState : this.observerCameraState);
                 this.addModelListeners(home);
+                this.restoreObserverStandingEyeHeight(home);
             }
             if (this.preferences === undefined) { this.preferences = null; }
             (() => {
@@ -13338,6 +13343,7 @@ export class HomeController3D implements Controller {
             this.observerCameraState = new HomeController3D.ObserverCameraState(this);
             this.setCameraState(home.getCamera() === home.getTopCamera() ? this.topCameraState : this.observerCameraState);
             this.addModelListeners(home);
+            this.restoreObserverStandingEyeHeight(home);
         } else throw new Error('invalid overload');
     }
 
@@ -13366,6 +13372,30 @@ export class HomeController3D implements Controller {
     }
 
     /**
+     * Returns the default observer eye elevation, in centimetres, above the selected floor.
+     * Sweet Home 3D places the visitor eyes at 170 cm, which matches a standing height of about 1.82 m.
+     * @param home home whose selected level supplies the floor elevation
+     * @returns absolute observer Z for a standing viewpoint
+     */
+    getObserverStandingEyeElevation(home: Home): number {
+        const selectedLevel: Level | null = home.getSelectedLevel();
+        return (selectedLevel == null ? 0 : selectedLevel.getElevation()) + 170;
+    }
+
+    /**
+     * Raises the observer camera to standing eye height when it sits at the 10 cm floor minimum.
+     * @param home home whose observer camera may be updated
+     */
+    restoreObserverStandingEyeHeight(home: Home): void {
+        const observerCamera: ObserverCamera = home.getObserverCamera();
+        const selectedLevel: Level | null = home.getSelectedLevel();
+        const floorElevation: number = selectedLevel == null ? 0 : selectedLevel.getElevation();
+        if (observerCamera.getZ() <= floorElevation + 10) {
+            observerCamera.setZ(this.getObserverStandingEyeElevation(home));
+        }
+    }
+
+    /**
      * Returns the view associated with this controller.
      * @return {Object}
      */
@@ -13389,6 +13419,7 @@ export class HomeController3D implements Controller {
      * Changes home camera for {@link Home#getObserverCamera() observer camera}.
      */
     public viewFromObserver() {
+        this.restoreObserverStandingEyeHeight(this.home);
         this.home.setCamera(this.home.getObserverCamera());
     }
 
@@ -15013,6 +15044,7 @@ export namespace HomeController3D {
             if (this.home.getEnvironment().isObserverCameraElevationAdjusted()) {
                 this.home.getObserverCamera().setZ(Math.max(this.__parent.getObserverCameraMinimumElevation(this.home), this.home.getObserverCamera().getZ() + (selectedLevel == null ? 0 : selectedLevel.getElevation()) - (oldSelectedLevel == null ? 0 : oldSelectedLevel.getElevation())));
             }
+            this.__parent.restoreObserverStandingEyeHeight(this.home);
             if (oldSelectedLevel != null) {
                 oldSelectedLevel.removePropertyChangeListener(this.levelElevationChangeListener);
             }

@@ -1115,7 +1115,10 @@ export class HomePane {
     this.addActionToToolBar(HomeView.ActionType.ZOOM_IN, toolBar, "toolbar-optional");
     this.addActionToToolBar(HomeView.ActionType.ZOOM_OUT, toolBar, "toolbar-optional");
     this.addSeparator(toolBar);
+    // Desktop chrome hides the application menu, including on hybrid PCs that match a coarse pointer.
+    const desktopChrome = document.documentElement.getAttribute("data-sh3d-touch") !== "1";
     if (this.showApplicationMenuButton == null
+      || desktopChrome
       || !window.matchMedia("(hover: none), (pointer: coarse)").matches) {
       this.addActionToToolBar(HomeView.ActionType.ABOUT, toolBar);
       this.addSeparator(toolBar);
